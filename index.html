@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lucro · Logari</title>
+<meta name="theme-color" content="#0f0e0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lucro">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="apple-touch.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:dark;--bg:#0f0e0b;--card:#1a1813;--line:#2e2a20;--ink:#f3ead6;--mut:#a89f8a;--gold:#c9a24d;--gold2:#f0c95c;--bad:#e0604f;--ok:#8fae6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:980px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) max(4vw,14px) 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header svg{width:44px;height:44px;flex:none}
+h1{font-size:24px;margin:0;line-height:1.1;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chips button,.btn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:#14120e;border-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.big{font-size:clamp(38px,8vw,60px);font-weight:800;line-height:1;color:var(--gold2)}
+.big.neg{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:13px;color:var(--mut)}
+h2{font-size:17px;margin:0 0 12px}
+.warn{background:rgba(224,96,79,.12);border:1px solid rgba(224,96,79,.4);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bar{height:16px;border-radius:4px;background:var(--gold)}.bar.n{background:#5a4a2a}.bar.r{background:var(--bad)}
+.row .v{text-align:right;white-space:nowrap}
+.row.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+.fig{position:relative;height:220px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;margin-bottom:10px}
+.msg{padding:9px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;font-size:15px}
+.me{align-self:flex-end;background:var(--gold);color:#14120e}.ai{align-self:flex-start;border:1px solid var(--line)}
+.sg{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.sg button{flex:none;font:500 13px Inter,sans-serif;padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ask .btn{border-radius:12px;min-width:44px;padding:0 10px}
+.ask .btn.on{background:var(--bad);border-color:var(--bad)}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cfg label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.cfg input{font:16px Inter,sans-serif;min-height:42px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips input[type=date]{font:14px Inter;min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.note{font-size:13px;color:var(--mut)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px;max-width:380px;margin:0 auto;text-align:center}
+#login svg{width:84px;height:84px;margin:0 auto 14px}
+#login input{font:26px Inter;text-align:center;letter-spacing:10px;min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:16px 0 10px}
+#login .btn{width:100%;min-height:48px;background:var(--gold);color:#14120e;border-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6.6em;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="login" style="display:none">
+<svg id="logoL" viewBox="0 0 100 100" aria-hidden="true"></svg>
+<h1>Lucro</h1><div class="sub">Logari</div>
+<input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="PIN" onkeydown="if(event.key==='Enter')entrar()">
+<button class="btn" onclick="entrar()">Entrar</button>
+<p id="lerr" class="neg"></p>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+<header>
+<svg id="logoH" viewBox="0 0 100 100" aria-hidden="true"></svg>
+<div style="flex:1"><h1>Lucro Logari</h1><div class="sub" id="upd"></div></div><button class="btn" id="atu" type="button" onclick="carregar(true)">↻</button>
+</header>
+
+<div class="chips" id="per"></div>
+<div class="chips" style="margin-top:-6px"><input type="date" id="d1" aria-label="De"><input type="date" id="d2" aria-label="Até"></div>
+
+<section class="card">
+<div class="hero">
+<div><div class="sub" id="perTxt"></div><div class="big" id="lucro">—</div><div class="sub" id="marg"></div></div>
+<div class="kpis" id="kpis"></div>
+</div>
+<div id="aviso"></div>
+</section>
+
+<section class="card"><h2>Do faturamento ao bolso</h2><div id="cascata"></div></section>
+
+<section class="card"><h2>Por modelo</h2><div class="scroll"><table id="mods"></table></div>
+<p class="note">Ads rateado por dia entre os pedidos do modelo anunciado.</p></section>
+
+<section class="card"><h2>Lucro por dia</h2><div class="fig"><svg id="chart"></svg></div><p class="note" id="chartNote"></p></section>
+
+<section class="card"><h2>Vértice</h2>
+<div class="chat" id="chat"><div class="msg ai">Pergunta sobre o lucro: qual modelo dá mais, quanto o Ads come, quanto sobra por peça. Pode falar no 🎤.</div></div>
+<div class="sg" id="sg"></div>
+<form class="ask" id="askF"><input id="q" placeholder="Ex.: lucro da Malta em outubro" autocomplete="off" enterkeyhint="send"><button class="btn" type="button" id="mic" aria-label="Falar">🎤</button><button class="btn" type="button" id="spk" aria-label="Ouvir resposta" aria-pressed="false">🔈</button><button class="btn" type="submit">Enviar</button></form>
+</section>
+
+<details class="card"><summary><b>Configuração</b> <span class="note">(taxas e custos, fica salvo neste aparelho)</span></summary>
+<div class="cfg" id="cfg" style="margin-top:14px"></div>
+<p class="note">Acelera: Vendedor Indicado paga a taxa menor; depois da data de perda, a maior. Custos da peça já com tecido, corte, costura e embalagem.</p>
+<button class="btn" id="reset" type="button">Voltar ao padrão</button>
+</details>
+
+<p class="note">Fontes: Upseller (relatório de lucro por pedido e Ads da Shopee). Só entram pedidos já liquidados pela Shopee.</p>
+</div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbxjWT6DQ8x0DDpiM90QPeMKbzM9Na9yrV9I9Bj7ushiWNXoiAdPK_FuQ59IovZHwVpDEw/exec';
+const VER='lucro-v1';
+const NOME={MU:'Mula manca',MA:'Malta',GO:'Goca',BI:'Biquíni',RE:'Regata'};
+const PAD={imp:7.6,acInd:2.5,acSem:3.5,perda:'2026-11-30',MU:6.9,MA:7.5,GO:7.8,BI:6.0,RE:7.8};
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const LOGO='<circle cx="50" cy="50" r="48" fill="#1d1a14" stroke="#c9a24d" stroke-width="4"/><line x1="50" y1="14" x2="50" y2="24" stroke="#c9a24d" stroke-width="3"/><circle cx="50" cy="12" r="4.5" fill="#f0c95c"/><rect x="24" y="24" width="52" height="42" rx="14" fill="#c9a24d"/><rect x="31" y="32" width="38" height="24" rx="9" fill="#14120e"/><circle cx="42" cy="44" r="5" fill="#8fae6b"/><circle cx="58" cy="44" r="5" fill="#8fae6b"/><path d="M44 51 Q50 55 56 51" stroke="#8fae6b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30 70 h40 l-4 14 h-32z" fill="#c9a24d"/><path d="M42 72 L50 82 L58 72" stroke="#14120e" stroke-width="3" fill="none"/>';
+
+const $=s=>document.querySelector(s);
+function getS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function setS(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+function lgPins(){try{return JSON.parse(getS('lg_pins')||'[]')}catch(e){return[]}}
+function lgGuarda(p){const L=lgPins().filter(x=>x!==p);L.unshift(p);setS('lg_pins',JSON.stringify(L.slice(0,5)))}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+const brl=v=>(v<0?'−':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+const brl2=v=>(v<0?'−':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=d=>d.slice(8)+'/'+d.slice(5,7);
+const fimMes=m=>{const[y,mm]=m.split('-').map(Number);return m+'-'+String(new Date(y,mm,0).getDate()).padStart(2,'0')};
+
+let PIN='',DADOS=null,ULT_LIQ='',PER={},P='',R=null,CTX=null;
+let C={...PAD};try{Object.assign(C,JSON.parse(getS('lucroCfg')||'{}'))}catch(e){}
+const salva=()=>setS('lucroCfg',JSON.stringify(C));
+
+/* ---------- login: usa o PIN de outro app da Logari neste aparelho ---------- */
+async function post(action,p){const r=await fetch(API,{method:'POST',body:JSON.stringify({pin:PIN,action,p:p||{}})});const j=await r.json();if(!j||!j.ok)throw new Error(j?j.erro:'Erro');return j}
+async function entrar(p){PIN=(p||$('#pin').value||'').trim();if(!PIN)return;
+  const c=getS('lucro_d_'+PIN);
+  if(c){try{abrir();setDados(JSON.parse(c));carregar();return}catch(e){}}
+  $('#lerr').textContent='Carregando…';
+  try{await carregar(true,true);setS('lucro_pin',PIN);lgGuarda(PIN);abrir()}
+  catch(e){$('#lerr').textContent=/PIN|permiss/i.test(e.message)?'PIN sem acesso ao Lucro':e.message;PIN=''}}
+function abrir(){$('#login').style.display='none';$('#app').style.display='block'}
+async function carregar(force,first){const b=$('#atu');if(b)b.textContent='…';
+  try{const j=await post('lucroGet');if(!j.data)throw new Error('Sem dados ainda');setS('lucro_d_'+PIN,JSON.stringify(j.data));setDados(j.data);if(force&&!first)toast('Atualizado')}
+  catch(e){if(first)throw e;if(force)toast(/fetch|Network|Load/.test(e.message)?'Sem conexão':e.message)}
+  finally{if(b)b.textContent='↻'}}
+
+/* ---------- períodos: um botão por mês que tem dado, gerados sozinhos ---------- */
+function setDados(d){DADOS=d;const ds=d.dias.map(r=>r[0]).sort();if(!ds.length)return;
+  ULT_LIQ=d.ultLiq||ds[ds.length-1];const ini=ds[0];
+  const meses=[...new Set(ds.map(x=>x.slice(0,7)))];PER={};const bt=[];
+  for(const m of meses){const a=m+'-01',f=fimMes(m),b=f>ULT_LIQ?ULT_LIQ:f;if(a>ULT_LIQ)continue;
+    PER[m]=[a<ini?ini:a,b];bt.push(`<button data-p="${m}">${MESES[+m.slice(5)-1][0].toUpperCase()+MESES[+m.slice(5)-1].slice(1)}${b<f?' (até '+fd(b)+')':''}</button>`)}
+  PER.tudo=[ini,ULT_LIQ];bt.push('<button data-p="tudo">Tudo</button>');
+  $('#per').innerHTML=bt.join('');
+  document.querySelectorAll('#per button').forEach(x=>x.onclick=()=>{P=x.dataset.p;R=PER[P];setS('lucro_p',P);render()});
+  $('#upd').textContent='Dados até '+(d.atual||fd(ds[ds.length-1]))+' · liquidado até '+fd(ULT_LIQ);
+  const ms=Object.keys(PER).filter(k=>k!=='tudo');
+  if(!PER[P]){const sv=getS('lucro_p');P=PER[sv]?sv:(ms.length>1&&ULT_LIQ.slice(8)<'10'?ms[ms.length-2]:ms[ms.length-1])}
+  if(P)R=PER[P];render()}
+
+function calc(a,b){
+  const ads={};for(const[d,m,g]of DADOS.ads)if(d>=a&&d<=b){ads[d+m]=(ads[d+m]||0)+g}
+  const pedDM={};for(const r of DADOS.dias)if(r[0]>=a&&r[0]<=b)pedDM[r[0]+r[1]]=r[2];
+  const T={valor:0,desc:0,ref:0,rec:0,taxas:0,custo:0,ads:0,imp:0,acel:0,ped:0,pcs:0},M={},D={};
+  const z=()=>({valor:0,rec:0,custo:0,ads:0,imp:0,acel:0,ped:0,pcs:0,lucro:0});
+  for(const[d,m,ped,pcs,valor,desc,tx,ref,rec]of DADOS.dias){
+    if(d<a||d>b)continue;
+    const ad=ads[d+m]||0,custo=pcs*(+C[m]||0),imp=C.imp/100*(valor-ref),acel=(d<C.perda?C.acInd:C.acSem)/100*rec;
+    const lucro=rec-custo-ad-imp-acel;
+    T.valor+=valor;T.desc+=desc;T.ref+=ref;T.rec+=rec;T.custo+=custo;T.ads+=ad;T.imp+=imp;T.acel+=acel;T.ped+=ped;T.pcs+=pcs;
+    const x=M[m]=M[m]||z();x.valor+=valor;x.rec+=rec;x.custo+=custo;x.ads+=ad;x.imp+=imp;x.acel+=acel;x.ped+=ped;x.pcs+=pcs;x.lucro+=lucro;
+    D[d]=(D[d]||0)+lucro;
+  }
+  let solto=0;for(const k in ads)if(!pedDM[k]){solto+=ads[k];D[k.slice(0,10)]=(D[k.slice(0,10)]||0)-ads[k]}
+  T.ads+=solto;T.solto=solto;
+  T.taxas=T.valor-T.desc-T.ref-T.rec;
+  T.lucro=T.rec-T.custo-T.ads-T.imp-T.acel;
+  return{T,M,D};
+}
+
+function render(){if(!DADOS||!R)return;
+  const[a,b]=R;$('#d1').value=a;$('#d2').value=b;
+  document.querySelectorAll('#per button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===P));
+  const{T,M,D}=calc(a,b);CTX={T,M,D,a,b};
+  $('#perTxt').textContent='Lucro de '+fd(a)+' a '+fd(b);
+  const L=$('#lucro');L.textContent=brl(T.lucro);L.classList.toggle('neg',T.lucro<0);
+  $('#marg').textContent=T.valor?pct(T.lucro/T.valor)+' do faturamento':'';
+  $('#kpis').innerHTML=[['Faturamento',brl(T.valor)],['Pedidos',T.ped.toLocaleString('pt-BR')],['Lucro por pedido',T.ped?brl2(T.lucro/T.ped):'—'],['Lucro por peça',T.pcs?brl2(T.lucro/T.pcs):'—']].map(([k,v])=>`<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join('');
+  const av=[];if(b>ULT_LIQ)av.push('Pedidos depois de '+fd(ULT_LIQ)+' ainda não foram liquidados pela Shopee: o Ads desses dias entra inteiro e a venda não. O lucro desses dias aparece pior do que é.');
+  if(T.solto>1)av.push(brl(T.solto)+' de Ads caíram em dias sem pedido liquidado do modelo anunciado.');
+  $('#aviso').innerHTML=av.map(t=>`<div class="warn">${esc(t)}</div>`).join('');
+  const rows=[['Faturamento',T.valor,'n'],['Cupons e descontos',-T.desc],['Devoluções',-T.ref],['Taxas da Shopee',-T.taxas],['Recebido da Shopee',T.rec,'n'],['Custo das peças',-T.custo],['Ads',-T.ads],['Imposto ('+C.imp+'%)',-T.imp],['Acelera',-T.acel]];
+  const mx=T.valor||1;
+  $('#cascata').innerHTML=rows.map(([k,v,t])=>`<div class="row"><span>${esc(k)}</span><div class="bar ${t||''}" style="width:${Math.min(100,Math.abs(v)/mx*100)}%"></div><span class="v">${brl(v)} <span class="note">${pct(Math.abs(v)/mx)}</span></span></div>`).join('')+`<div class="row tot"><span>Sobra (lucro)</span><div class="bar ${T.lucro<0?'r':''}" style="width:${Math.min(100,Math.abs(T.lucro)/mx*100)}%"></div><span class="v ${T.lucro<0?'neg':''}">${brl(T.lucro)}</span></div>`;
+  const ks=Object.keys(M).sort((x,y)=>M[y].valor-M[x].valor);
+  $('#mods').innerHTML='<tr><th>Modelo</th><th>Pedidos</th><th>Peças</th><th>Preço/peça</th><th>Ads/pedido</th><th>Lucro</th><th>Margem</th><th>Lucro/peça</th></tr>'+ks.map(k=>{const x=M[k];return`<tr><td>${NOME[k]||k}</td><td>${x.ped.toLocaleString('pt-BR')}</td><td>${x.pcs.toLocaleString('pt-BR')}</td><td>${brl2(x.valor/(x.pcs||1))}</td><td>${x.ads?brl2(x.ads/x.ped):'—'}</td><td class="${x.lucro<0?'neg':''}">${brl(x.lucro)}</td><td>${pct(x.lucro/(x.valor||1))}</td><td class="${x.lucro<0?'neg':''}">${brl2(x.lucro/(x.pcs||1))}</td></tr>`}).join('');
+  window.__D=D;draw();
+  const faltam=[];for(let t=new Date(a+'T12:00');t<=new Date(b+'T12:00');t=new Date(t.getTime()+864e5)){const s=t.toISOString().slice(0,10);if(!(s in D))faltam.push(fd(s))}
+  $('#chartNote').textContent=faltam.length?'Dias sem pedido liquidado: '+faltam.join(', '):'Nenhum dia faltando no período.';
+}
+const svg=$('#chart');
+function draw(){const D=window.__D||{};const ds=Object.keys(D).sort();const W=svg.clientWidth,H=svg.clientHeight;if(!W||!ds.length){svg.innerHTML='';return}
+  const vs=ds.map(d=>D[d]),mx=Math.max(1,...vs.map(Math.abs)),z=H*Math.max(...vs)/(Math.max(...vs)-Math.min(0,...vs)||1);
+  const zy=Math.max(10,Math.min(H-20,isFinite(z)?z:H/2)),bw=W/ds.length,sc=(Math.max(zy,H-20-zy))/mx;
+  let h=`<line x1="0" x2="${W}" y1="${zy}" y2="${zy}" stroke="currentColor" opacity=".3"/>`;
+  ds.forEach((d,i)=>{const v=D[d],y=v>=0?zy-v*sc:zy,hh=Math.max(1,Math.abs(v)*sc);h+=`<rect x="${i*bw+1}" y="${y}" width="${Math.max(1,bw-2)}" height="${hh}" fill="${v<0?'#e0604f':'#c9a24d'}"><title>${fd(d)}: ${brl(v)}</title></rect>`;if(W>520&&(i%7==0))h+=`<text x="${i*bw}" y="${H-4}" font-size="11" fill="currentColor" opacity=".6">${fd(d)}</text>`});
+  svg.innerHTML=h;svg.style.color='var(--mut)'}
+new ResizeObserver(draw).observe(svg);
+['#d1','#d2'].forEach(s=>$(s).onchange=()=>{const a=$('#d1').value,b=$('#d2').value;if(a&&b&&a<=b){P='';R=[a,b];render()}});
+
+const CF=[['imp','Imposto sobre faturamento (%)'],['acInd','Acelera com Vendedor Indicado (%)'],['acSem','Acelera sem Indicado (%)'],['perda','Perdeu o Indicado em','date'],['MU','Custo Mula manca (R$)'],['MA','Custo Malta (R$)'],['GO','Custo Goca (R$)'],['RE','Custo Regata (R$)'],['BI','Custo Biquíni (R$)']];
+function cfgUI(){$('#cfg').innerHTML=CF.map(([k,l,t])=>`<label>${l}<input id="c_${k}" type="${t||'number'}" step="0.01" inputmode="decimal" value="${esc(C[k])}"></label>`).join('');
+  CF.forEach(([k,,t])=>$('#c_'+k).onchange=e=>{C[k]=t?e.target.value:parseFloat(String(e.target.value).replace(',','.'))||0;salva();render()})}
+$('#reset').onclick=()=>{C={...PAD};salva();cfgUI();render()};
+
+/* ---------- Vértice: responde com os números do app, sem inventar ---------- */
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const SUG=['Quanto lucrei neste período?','Qual modelo dá mais lucro?','Quanto o Ads come?','Lucro por peça de cada modelo','Comparar os meses'];
+function periodoDe(q){
+  for(const k in PER){if(k==='tudo')continue;const nm=norm(MESES[+k.slice(5)-1]);if(q.includes(nm))return[k,PER[k],nm]}
+  if(/tudo|total|geral|desde o inicio/.test(q))return['tudo',PER.tudo,'tudo'];
+  return[null,R,'o período da tela'];
+}
+function modeloDe(q){const al={MU:['mula'],MA:['malta'],GO:['goca'],BI:['biquini','biqui'],RE:['regata']};for(const k in al)if(al[k].some(x=>q.includes(x)))return k;return null}
+function responde(t){const q=norm(t);if(!DADOS)return'Ainda não tenho dados carregados.';
+  const[,per,nm]=periodoDe(q),[a,b]=per,{T,M}=calc(a,b),lab=' ('+fd(a)+' a '+fd(b)+')',m=modeloDe(q);
+  if(/compar|meses|mes a mes|cada mes/.test(q)){return Object.keys(PER).filter(k=>k!=='tudo').map(k=>{const x=calc(...PER[k]).T;return MESES[+k.slice(5)-1]+(PER[k][1]<fimMes(k)?' (até '+fd(PER[k][1])+')':'')+': lucro '+brl(x.lucro)+', '+pct(x.lucro/(x.valor||1))+' do faturamento, '+x.ped+' pedidos'}).join('\n')}
+  if(m){const x=M[m];if(!x)return NOME[m]+' não teve venda liquidada'+lab+'.';
+    return NOME[m]+lab+': lucro '+brl(x.lucro)+' ('+pct(x.lucro/(x.valor||1))+'), '+x.ped+' pedidos, '+x.pcs+' peças, '+brl2(x.lucro/(x.pcs||1))+' por peça'+(x.ads?', Ads '+brl(x.ads):'')+'.'}
+  if(/modelo|melhor|pior|mais lucro|mais da|por peca/.test(q)){const ks=Object.keys(M).sort((x,y)=>M[y].lucro-M[x].lucro);if(!ks.length)return'Sem vendas liquidadas'+lab+'.';
+    return'Lucro por modelo'+lab+':\n'+ks.map(k=>NOME[k]+': '+brl(M[k].lucro)+' · '+brl2(M[k].lucro/(M[k].pcs||1))+'/peça').join('\n')}
+  if(/ads|anuncio|propaganda/.test(q))return'Ads'+lab+': '+brl(T.ads)+', '+pct(T.ads/(T.valor||1))+' do faturamento'+(T.ped?', '+brl2(T.ads/T.ped)+' por pedido':'')+'.'+(T.solto>1?' '+brl(T.solto)+' caíram em dias sem pedido liquidado.':'');
+  if(/fatur|vend/.test(q))return'Faturamento'+lab+': '+brl(T.valor)+', '+T.ped+' pedidos, '+T.pcs+' peças. Recebido da Shopee: '+brl(T.rec)+'.';
+  if(/taxa|shopee/.test(q))return'Taxas da Shopee'+lab+': '+brl(T.taxas)+' ('+pct(T.taxas/(T.valor||1))+'). Acelera: '+brl(T.acel)+'.';
+  if(/imposto/.test(q))return'Imposto'+lab+': '+brl(T.imp)+' ('+C.imp+'% do faturamento menos devoluções).';
+  if(/devol/.test(q))return'Devoluções'+lab+': '+brl(T.ref)+'.';
+  if(/lucr|sobr|ganhei|bolso/.test(q))return'Lucro'+lab+': '+brl(T.lucro)+', '+pct(T.lucro/(T.valor||1))+' do faturamento. '+(T.ped?brl2(T.lucro/T.ped)+' por pedido, '+brl2(T.lucro/T.pcs)+' por peça.':'')+(b>ULT_LIQ?' Dias depois de '+fd(ULT_LIQ)+' ainda não liquidados.':'');
+  return'Não entendi. Pergunte de lucro, Ads, faturamento, taxas, imposto ou de um modelo (Mula manca, Malta, Goca, Regata, Biquíni), e o mês se quiser.'}
+const chat=$('#chat');let FALAR=getS('lucro_fala')==='1',REC=null;
+function bolha(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function falar(t){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/R\$ ?/g,'').replace(/−/g,'menos ').replace(/\//g,' por '));u.lang='pt-BR';u.rate=1.05;const v=s.getVoices().find(x=>/pt[-_]BR/i.test(x.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+function perg(t){t=String(t||'').trim();if(!t)return;bolha(t,'me');let r;try{r=responde(t)}catch(e){r='Não consegui montar a resposta.'}bolha(r,'ai');if(FALAR)falar(r)}
+$('#sg').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
+$('#sg').querySelectorAll('button').forEach(b=>b.onclick=()=>perg(b.textContent));
+$('#askF').onsubmit=e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';perg(v)};
+const spk=$('#spk');const setSpk=()=>{spk.textContent=FALAR?'🔊':'🔈';spk.setAttribute('aria-pressed',FALAR)};setSpk();
+spk.onclick=()=>{FALAR=!FALAR;setS('lucro_fala',FALAR?'1':'0');setSpk();if(!FALAR)try{speechSynthesis.cancel()}catch(e){}};
+$('#mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=$('#mic');try{speechSynthesis.cancel()}catch(e){}
+  if(REC){REC.stop();return}if(!SR)return toast('Este celular não reconhece voz aqui. Use o microfone do teclado.');
+  const r=REC=new SR();r.lang='pt-BR';r.interimResults=true;let txt='';
+  r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(' ');$('#q').value=txt};
+  r.onerror=e=>{if(e.error==='not-allowed')toast('Libere o microfone para o app')};
+  r.onend=()=>{REC=null;b.classList.remove('on');const t=txt.trim();if(t){$('#q').value='';FALAR=true;setSpk();perg(t)}};
+  b.classList.add('on');r.start()};
+
+$('#logoL').innerHTML=LOGO;$('#logoH').innerHTML=LOGO;cfgUI();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+(function(){const p=getS('lucro_pin')||getS('cx_pin')||getS('prd_pin')||lgPins()[0];if(p){entrar(p).catch?.(()=>{})}else $('#login').style.display=''})();
+window.addEventListener('pageshow',()=>{if(PIN)carregar()});
+</script>
+</body>
+</html>
